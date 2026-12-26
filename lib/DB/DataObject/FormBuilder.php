@@ -88,9 +88,6 @@
  * @see        DB_DataObject, HTML_QuickForm
  */
 
-// Import requirements
-require_once ('DB/DataObject.php');
-
 // Constants used for forceQueryType()
 define ('DB_DATAOBJECT_FORMBUILDER_QUERY_AUTODETECT',    0);
 define ('DB_DATAOBJECT_FORMBUILDER_QUERY_FORCEINSERT',   1);
@@ -2747,7 +2744,6 @@ class DB_DataObject_FormBuilder
                             $value = 0;
                         } elseif ($value === '') {
                             $this->debug('Casting to NULL');
-                            require_once('DB/DataObject/Cast.php');
                             $value = (new DB_DataObject_Cast)->sql('NULL');
                         }
                     }
