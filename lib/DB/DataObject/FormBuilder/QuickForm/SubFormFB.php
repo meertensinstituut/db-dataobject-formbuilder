@@ -15,39 +15,43 @@
  * @version  $Id$
  */
 
-class HTML_QuickForm_SubFormFB extends HTML_QuickForm_SubForm {
+class HTML_QuickForm_SubFormFB extends HTML_QuickForm_SubForm
+{
 
-        function __construct() {
-    	parent::__construct();
+    function __construct()
+    {
+        parent::__construct();
     }
 
-    function preValidationCallback($values) {
-        return isset($values[$this->getName().'__displayed']) && $values[$this->getName().'__displayed'];
+    function preValidationCallback($values)
+    {
+        return isset($values[$this->getName() . '__displayed']) && $values[$this->getName() . '__displayed'];
     }
 
-    function toHtml() {
+    function toHtml()
+    {
         return '
 <script language="javascript" type="text/javascript">
-function db_do_fb_'.$this->getName().'_display(sel) {
-  div = document.getElementById("'.$this->getName().'__div");
-  if(sel.value == "'.$this->linkNewValueText.'") {
+function db_do_fb_' . $this->getName() . '_display(sel) {
+  div = document.getElementById("' . $this->getName() . '__div");
+  if(sel.value == "' . $this->linkNewValueText . '") {
     div.style.visibility = "visible";
     div.style.display = "block";
     div.style.overflow = "auto";
-    document.getElementById("'.$this->getName().'__displayed").value = "1";
+    document.getElementById("' . $this->getName() . '__displayed").value = "1";
   } else {
     div.style.display = "none";
     div.style.overflow = "hidden";
     div.style.visibility = "hidden";
-    document.getElementById("'.$this->getName().'__displayed").value = "0";
+    document.getElementById("' . $this->getName() . '__displayed").value = "0";
   }
 }
 </script>
-<div id="'.$this->getName().'__div">
-'.parent::toHtml().'
+<div id="' . $this->getName() . '__div">
+' . parent::toHtml() . '
 </div>
 <script language="javascript">
-db_do_fb_'.$this->getName().'_display(document.getElementById("'.$this->selectName.'"));
+db_do_fb_' . $this->getName() . '_display(document.getElementById("' . $this->selectName . '"));
 </script>
 ';
     }
