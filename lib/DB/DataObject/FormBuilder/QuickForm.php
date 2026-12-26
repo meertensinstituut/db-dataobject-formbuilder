@@ -469,7 +469,7 @@ class DB_DataObject_FormBuilder_QuickForm
      */
      function &_createSubForm($fieldName, $label, &$subForm)
      {
-        require_once('SubForm.php');
+        require_once('QuickForm/SubForm.php');
         $element = (new HTML_QuickForm)->createElement('subForm',
                                                   $fieldName,
                                                   $label,
