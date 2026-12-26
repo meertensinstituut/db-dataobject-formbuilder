@@ -127,7 +127,7 @@ class HTML_QuickForm_SubForm extends HTML_QuickForm_static {
     }
 
 
-    function accept(&$renderer, $required = null, $error = null)
+    function accept(HTML_QuickForm_Renderer &$renderer, $required = null, $error = null)
     {
         $this->_renderer = clone($renderer);
         $renderer->renderElement($this, $required, $error);
@@ -141,7 +141,7 @@ class HTML_QuickForm_SubForm extends HTML_QuickForm_static {
     function toHtml()
     {
         if (!isset($this->_renderer) || !is_a($this->_renderer, 'HTML_QuickForm_Renderer_Default')) {
-            $this->_renderer = clone(HTML_QuickForm::defaultRenderer());
+            $this->_renderer = clone((new HTML_QuickForm)->defaultRenderer());
         }
         $this->_renderer->_html =
             $this->_renderer->_hiddenHtml =
@@ -171,7 +171,7 @@ class HTML_QuickForm_SubForm extends HTML_QuickForm_static {
     function setPersistantFreeze($persistant = false)
     {
         parent::setPersistantFreeze($persistant);
-        foreach (array_keys($this->subForm->_elements) as $key) {
+        foreach (array_keys($this->_subForm->_elements) as $key) {
             $this->_subForm->_elements[$key]->setPersistantFreeze($persistant);
         }
     }
