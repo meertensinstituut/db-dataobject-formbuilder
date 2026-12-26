@@ -15,8 +15,6 @@
  * @version  $Id$
  */
 
-require_once('DB/DataObject/FormBuilder/QuickForm/SubForm.php');
-
 class HTML_QuickForm_SubFormFB extends HTML_QuickForm_SubForm {
 
         function __construct() {

@@ -14,8 +14,6 @@
  * @version  $Id$
  */
 
-require_once ('QuickForm.php');
-
 /**
  * This is a driver class for the DB_DataObject_FormBuilder package.
  * It uses HTML_QuickForm to render the forms.
@@ -430,7 +428,6 @@ class DB_DataObject_FormBuilder_QuickForm
                 $links = $this->_fb->_do->links();
                 if (isset($links[$fieldName])) {
                     list($table,) = explode(':', $links[$fieldName]);
-                    require_once('DB/DataObject/FormBuilder/QuickForm/SubFormFB.php');
                     $element->addOption($this->linkNewValueText, $this->linkNewValueText);
                     $element->updateAttributes(array('onchange' => 'db_do_fb_'.$this->_fb->getFieldName($fieldName).'__subForm_display(this)'));
                     $element->updateAttributes(array('id' => $element->getName()));
@@ -471,7 +468,6 @@ class DB_DataObject_FormBuilder_QuickForm
      */
      function &_createSubForm($fieldName, $label, &$subForm)
      {
-        require_once('DB/DataObject/FormBuilder/QuickForm/SubForm.php');
         $element = (new HTML_QuickForm)->createElement('subForm',
                                                   $fieldName,
                                                   $label,
@@ -745,7 +741,6 @@ class DB_DataObject_FormBuilder_QuickForm
      * @param array          $rows        an array of rows, each row being an array of HTML_QuickForm elements
      */
     function _addElementGrid($fieldName, $columnNames, $rowNames, &$rows) {
-        require_once 'HTML/QuickForm/ElementGrid.php';
         $element = (new HTML_QuickForm)->createElement($this->_getQFType('elementGrid'),
                                                   $this->_fb->getFieldName($fieldName),
                                                   $this->_fb->getFieldLabel($fieldName));
