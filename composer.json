@@ -1,0 +1,13 @@
+{
+  "name": "meertensinstituut/db-dataobject-formbuilder",
+  "description": "PHP 8-compatible version of PEAR DB_DataObject_FormBuilder package",
+  "license": "PHP-3.01",
+  "autoload": {
+    "classmap": ["lib/DB/DataObject", "lib/DB/DataObject/FormBuilder", "lib/DB/DataObject/FormBuilder/QuickForm"]
+  },
+  "require": {
+    "php": ">=5.6",
+    "meertensinstituut/db-dataobject": "@dev",
+    "openpsa/quickform": "^3.0"
+  }
+}
