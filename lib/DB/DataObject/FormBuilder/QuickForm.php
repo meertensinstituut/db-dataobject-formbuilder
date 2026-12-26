@@ -428,6 +428,7 @@ class DB_DataObject_FormBuilder_QuickForm
                 $links = $this->_fb->_do->links();
                 if (isset($links[$fieldName])) {
                     list($table,) = explode(':', $links[$fieldName]);
+                    require_once('SubFormFB.php');
                     $element->addOption($this->linkNewValueText, $this->linkNewValueText);
                     $element->updateAttributes(array('onchange' => 'db_do_fb_'.$this->_fb->getFieldName($fieldName).'__subForm_display(this)'));
                     $element->updateAttributes(array('id' => $element->getName()));
@@ -468,6 +469,7 @@ class DB_DataObject_FormBuilder_QuickForm
      */
      function &_createSubForm($fieldName, $label, &$subForm)
      {
+        require_once('SubForm.php');
         $element = (new HTML_QuickForm)->createElement('subForm',
                                                   $fieldName,
                                                   $label,
